@@ -1,9 +1,10 @@
 module.exports = {
   redisHost: process.env.REDISHOST,
   redisPort: process.env.REDISPORT,
+  redisPassword: process.env.REDISPASSWORD,
   pgUser: process.env.PGUSER,
   pgHost: process.env.PGHOST,
   pgDatabase: process.env.PGDATABASE,
   pgPassword: process.env.PGPASSWORD,
-  pgPort: process.env.PGPORT,
+  pgPort: process.env.PGPORT
 };

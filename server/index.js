@@ -17,10 +17,11 @@ const pgClient = new Pool({
   database: keys.pgDatabase,
   password: keys.pgPassword,
   port: keys.pgPort,
-  ssl:
-    process.env.NODE_ENV !== 'production'
-      ? false
-      : { rejectUnauthorized: false },
+  // Railway does not support SSL
+//  ssl:
+//    process.env.NODE_ENV !== 'production'
+//      ? false
+//      : { rejectUnauthorized: false },
 });
 
 pgClient.on('connect', (client) => {
@@ -34,6 +35,7 @@ const redis = require('redis');
 const redisClient = redis.createClient({
   host: keys.redisHost,
   port: keys.redisPort,
+  password: keys.redisPassword,
   retry_strategy: () => 1000,
 });
 const redisPublisher = redisClient.duplicate();
@@ -70,6 +72,7 @@ app.post('/values', async (req, res) => {
   res.send({ working: true });
 });
 
-app.listen(5000, (err) => {
-  console.log('Listening');
+const port = process.env.PORT || 5000;
+app.listen(port, (err) => {
+  console.log(`Listening on port ${port}`);
 });
