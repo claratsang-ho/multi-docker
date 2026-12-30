@@ -23,8 +23,8 @@ services:
       - /app/node_modules
       - ./server:/app
     environment:
-      - REDIS_HOST=redis
-      - REDIS_PORT=6379
+      - REDISHOST=redis
+      - REDISPORT=6379
       - PGUSER=postgres
       - PGHOST=postgres
       - PGDATABASE=postgres
@@ -47,5 +47,5 @@ services:
       - /app/node_modules
       - ./worker:/app
     environment:
-      - REDIS_HOST=redis
-      - REDIS_PORT=6379
+      - REDISHOST=redis
+      - REDISPORT=6379
